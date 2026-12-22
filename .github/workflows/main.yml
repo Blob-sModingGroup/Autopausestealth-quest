@@ -1,0 +1,31 @@
+name: Build qmod
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: seanmiddleditch/gha-setup-ninja@v5
+      - uses: nttld/setup-ndk@v1
+        id: ndk
+        with:
+          ndk-version: r27d
+      - uses: Fernthedev/qpm-action@v1
+        with:
+          restore: true
+          workflow_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Compile
+        run: |
+          cmake -G Ninja -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+            -DCMAKE_TOOLCHAIN_FILE=${{ steps.ndk.outputs.ndk-path }}/build/cmake/android.toolchain.cmake \
+            -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-29 -DANDROID_STL=c++_static
+          cmake --build build
+      - name: Package
+        run: |
+          qpm qmod manifest
+          qpm qmod zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AutoPauseStealth
+          path: "*.qmod"
+          if-no-files-found: error
