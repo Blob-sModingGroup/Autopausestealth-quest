@@ -1,0 +1,18 @@
+{
+  "$schema": "https://raw.githubusercontent.com/QuestPackageManager/QPM.Package/refs/heads/main/qpm.schema.json",
+  "version": "0.1.0",
+  "sharedDir": "shared",
+  "dependenciesDir": "extern",
+  "info": { "name": "AutoPauseStealth", "id": "AutoPauseStealth", "version": "0.1.21",
+    "additionalData": { "overrideSoName": "libautopausestealth.so", "cmake": true } },
+  "workspace": { "scripts": {}, "ndk": "^27.3.13750724",
+    "qmodIncludeDirs": ["./build", "./extern/libs"], "qmodIncludeFiles": [], "qmodOutput": "AutoPauseStealth.qmod" },
+  "dependencies": [
+    { "id": "beatsaber-hook", "versionRange": "^6.4.2", "additionalData": {} },
+    { "id": "bs-cordl", "versionRange": "4008.*", "additionalData": {} },
+    { "id": "custom-types", "versionRange": "^0.18.3", "additionalData": {} },
+    { "id": "bsml", "versionRange": "^0.4.55", "additionalData": {} },
+    { "id": "paper2_scotland2", "versionRange": "^4.6.4", "additionalData": {} },
+    { "id": "scotland2", "versionRange": "^0.1.6", "additionalData": { "includeQmod": false, "private": true } }
+  ]
+}

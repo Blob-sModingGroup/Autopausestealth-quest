@@ -1,0 +1,16 @@
+{
+  "_QPVersion": "1.0.0",
+  "name": "AutoPauseStealth",
+  "id": "AutoPauseStealth",
+  "author": "Aryetis (Quest port)",
+  "version": "${version}",
+  "packageId": "com.beatgames.beatsaber",
+  "packageVersion": "1.40.8_7379",
+  "description": "Automatically and stealthily pauses the game at the start of every song while waiting for lag spikes to end.",
+  "dependencies": [],
+  "modFiles": [],
+  "lateModFiles": ["libautopausestealth.so"],
+  "libraryFiles": [],
+  "fileCopies": [],
+  "copyExtensions": []
+}
